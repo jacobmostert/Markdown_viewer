@@ -1,18 +1,20 @@
 # Third-party notices
 
-This application ships as a single bundled JavaScript file (`dist/app.js`), a
-stylesheet, and 60 web font files. Bundling and minification strip the licence
-headers out of almost every upstream project, and the MIT, ISC and BSD
-licences all require their notices to accompany binary redistribution — so
-they are reproduced here in full.
+This application ships as ES modules (an entry chunk plus lazily fetched
+chunks), a stylesheet, and 60 web font files. Bundling and minification strip
+the licence headers out of almost every upstream project, and the MIT, ISC,
+BSD, Apache-2.0 and EPL-2.0 licences all require their notices to accompany
+redistribution — so they are reproduced here in full.
 
 The file is generated from the **production bundle** (esbuild metafile), not
-from `node_modules`, so it lists exactly the code a reader downloads. Build-
-only dependencies (test runner, DOM shim, CSS minifier) are correctly absent.
+from `node_modules`, so it lists exactly the code a reader downloads,
+including nested copies of a package at a different version. Build-only
+dependencies (test runner, DOM shim, CSS minifier) are correctly absent.
 
 - **Application code** © 2026 Jacob Mostert — [Apache License 2.0](LICENSE)
-- **Bundled third-party packages**: 77
+- **Bundled third-party packages**: 84 (name@version)
 - **Web fonts**: 60 files — SIL Open Font License 1.1 (see below)
+- **Icons**: Feather Icons (MIT) and Lucide (ISC) — see below
 
 Regenerate with `npm run notices`.
 
@@ -20,10 +22,10 @@ Regenerate with `npm run notices`.
 
 | Licence | Packages |
 | --- | --- |
-| MIT | 34 — `@braintree/sanitize-url`, `@iconify/utils`, `@mermaid-js/parser`, `@upsetjs/venn.js`, `cose-base`, `cytoscape`, `cytoscape-cose-bilkent`, `cytoscape-fcose`, `dagre-d3-es`, `dayjs`, `es-toolkit`, `js-yaml`, `katex`, `khroma`, `layout-base`, `linkify-it`, `lodash-es`, `markdown-it`, `markdown-it-abbr`, `markdown-it-deflist`, `markdown-it-emoji`, `markdown-it-footnote`, `markdown-it-ins`, `markdown-it-mark`, `markdown-it-sub`, `markdown-it-sup`, `marked`, `mdurl`, `mermaid`, `punycode.js`, `roughjs`, `stylis`, `ts-dedent`, `uc.micro` |
-| ISC | 31 — `d3`, `d3-array`, `d3-axis`, `d3-brush`, `d3-chord`, `d3-color`, `d3-contour`, `d3-delaunay`, `d3-dispatch`, `d3-drag`, `d3-dsv`, `d3-fetch`, `d3-force`, `d3-format`, `d3-geo`, `d3-hierarchy`, `d3-interpolate`, `d3-path`, `d3-polygon`, `d3-quadtree`, `d3-random`, `d3-scale`, `d3-scale-chromatic`, `d3-selection`, `d3-shape`, `d3-time`, `d3-time-format`, `d3-timer`, `d3-transition`, `d3-zoom`, `markdown-it-task-lists` |
+| MIT | 37 — `@braintree/sanitize-url`, `@iconify/utils`, `@mermaid-js/parser`, `@upsetjs/venn.js`, `cose-base@1.0.3`, `cose-base@2.2.0`, `cytoscape`, `cytoscape-cose-bilkent`, `cytoscape-fcose`, `dagre-d3-es`, `dayjs`, `es-toolkit`, `js-yaml`, `katex@0.18.10`, `katex@0.19.1`, `khroma`, `layout-base@1.0.2`, `layout-base@2.0.1`, `linkify-it`, `lodash-es`, `markdown-it`, `markdown-it-abbr`, `markdown-it-deflist`, `markdown-it-emoji`, `markdown-it-footnote`, `markdown-it-ins`, `markdown-it-mark`, `markdown-it-sub`, `markdown-it-sup`, `marked`, `mdurl`, `mermaid`, `punycode.js`, `roughjs`, `stylis`, `ts-dedent`, `uc.micro` |
+| ISC | 32 — `d3`, `d3-array@3.2.5`, `d3-axis`, `d3-brush`, `d3-chord`, `d3-color`, `d3-contour`, `d3-delaunay`, `d3-dispatch`, `d3-drag`, `d3-dsv`, `d3-fetch`, `d3-force`, `d3-format`, `d3-geo`, `d3-hierarchy`, `d3-interpolate`, `d3-path@3.1.1`, `d3-polygon`, `d3-quadtree`, `d3-random`, `d3-scale`, `d3-scale-chromatic`, `d3-selection`, `d3-shape@3.2.1`, `d3-time`, `d3-time-format`, `d3-timer`, `d3-transition`, `d3-zoom`, `internmap`, `markdown-it-task-lists` |
 | Apache-2.0 | 6 — `@chevrotain/cst-dts-gen`, `@chevrotain/gast`, `@chevrotain/regexp-to-ast`, `@chevrotain/utils`, `chevrotain`, `dompurify` |
-| BSD-3-Clause | 3 — `d3-ease`, `d3-sankey`, `highlight.js` |
+| BSD-3-Clause | 6 — `d3-array@2.12.1`, `d3-ease`, `d3-path@1.0.9`, `d3-sankey`, `d3-shape@1.3.7`, `highlight.js` |
 | BSD-2-Clause | 1 — `entities` |
 | EPL-2.0 | 1 — `elkjs` |
 | Unlicense | 1 — `markdown-it-anchor` |
@@ -31,38 +33,46 @@ Regenerate with `npm run notices`.
 ## Elected licences
 
 These components offer a choice of licence. The elected licence is the one
-this distribution relies on, and the one whose obligations are met below.
+this distribution relies on; the alternative does not apply.
 
 | Package | Version | Offered as | Elected |
 | --- | --- | --- | --- |
-| `dompurify` | 3.5.0 | (MPL-2.0 OR Apache-2.0) | **Apache-2.0** |
+| `dompurify` | 3.5.0 | MPL-2.0 OR Apache-2.0 | **Apache-2.0** |
 | `elkjs` | 0.12.2 | EPL-2.0 OR GPL-3.0-or-later | **EPL-2.0** |
 
-### `elkjs` — EPL-2.0 source availability
+### `elkjs` — how the EPL-2.0 component is kept separate
 
 `elkjs` 0.12.2 is included unmodified as a dependency of Mermaid's ELK
-layout engine. It is used under the Eclipse Public License 2.0, not the
-GPL-3.0-or-later alternative. In accordance with EPL-2.0 §3.1, the source
-code of the EPL-covered component is available from the upstream project:
+layout engine, used under the **Eclipse Public License 2.0**, not the
+GPL-3.0-or-later alternative.
+
+EPL-2.0 is file-based: obligations attach to the files that contain the
+EPL-covered code. This build therefore emits ELK in **its own chunk**
+(`dist/elk-*.js`), never merged into the Apache-2.0 application bundle
+(`dist/app.js`), and Mermaid only fetches that chunk when a diagram actually
+requests the `elk` layout. `build.mjs` fails the build if ELK ends up in the
+application chunk.
+
+In accordance with EPL-2.0 §3.1, the source code of the EPL-covered
+component is available upstream, unmodified:
 
 - Upstream: <https://github.com/kieler/elkjs>
-- Version used: 0.12.2 (`node_modules/elkjs`, byte-identical to upstream)
+- Version used: 0.12.2 (byte-identical to upstream `lib/elk.bundled.js`)
 - Licence: [LICENSES/EPL-2.0.txt](LICENSES/EPL-2.0.txt)
 
-No modifications have been made to this component. EPL-2.0 is a weak
-copyleft licence: it applies to the EPL-covered files and does not extend to
-the application that bundles them.
+EPL-2.0 does not extend to the application that loads the chunk.
 
-### Packages without a `license` field
+## Additional licences inside packages
 
-These packages publish a licence file but leave the `license` field out of
-their `package.json`, so machine-readable metadata reports them as
-unlicensed. The licence text in the package governs, and is reproduced in
-full below.
+These packages carry code under a second licence in addition to their own.
+Each is reproduced below.
 
-| Package | Version | Licence file says |
-| --- | --- | --- |
-| `khroma` | 2.1.0 | MIT |
+| Package | Version | Primary | Also contains |
+| --- | --- | --- | --- |
+| `d3-geo` | 3.1.2 | ISC | MIT |
+| `d3-scale-chromatic` | 3.1.1 | ISC | Apache-2.0 |
+| `katex` | 0.19.1 | MIT | Apache-2.0 |
+| `marked` | 16.4.2 | MIT | BSD-3-Clause |
 
 ## Notices
 
@@ -86,6 +96,9 @@ Full text: [LICENSES/MIT.txt](LICENSES/MIT.txt)
 **cose-base** 1.0.3
 > Copyright (c) 2019 - present, iVis@Bilkent.
 
+**cose-base** 2.2.0
+> Copyright (c) 2019 - present, iVis@Bilkent.
+
 **cytoscape** 3.35.0
 > Copyright (c) 2016-2026, The Cytoscape Consortium.
 
@@ -96,6 +109,9 @@ Full text: [LICENSES/MIT.txt](LICENSES/MIT.txt)
 > Copyright (c) 2018 - present, iVis-at-Bilkent.
 
 **dagre-d3-es** 7.0.14
+> Original dagre-d3 copyright: Copyright (c) 2013 Chris Pettitt
+> Original dagre copyright: Copyright (c) 2012-2014 Chris Pettitt
+> Original graphlib copyright: Copyright (c) 2012-2014 Chris Pettitt
 > Copyright (c) 2022-2024 Thibaut Lassalle, David Newell, Alois Klink, Sidharth Vinod and dagre-es contributors
 
 **dayjs** 1.11.23
@@ -104,11 +120,62 @@ Full text: [LICENSES/MIT.txt](LICENSES/MIT.txt)
 **es-toolkit** 1.53.2
 > Copyright (c) 2024 Viva Republica, Inc.
 
+Notices shipped with this package (`NOTICE`), reproduced verbatim:
+
+```text
+es-toolkit
+
+Parts of the test suite and compatibility layer in es-toolkit/compat are
+derived from Lodash (https://github.com/lodash/lodash).
+
+Lodash copyright notice and MIT permission notice:
+
+Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
+
+Based on Underscore.js, copyright Jeremy Ashkenas,
+DocumentCloud and Investigative Reporters & Editors <http://underscorejs.org/>
+
+This software consists of voluntary contributions made by many
+individuals. For exact contribution history, see the revision history
+available at https://github.com/lodash/lodash
+
+The following license applies to all parts of this software except as
+documented below:
+
+====
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
 **js-yaml** 5.5.0
-> Copyright (C) 2011-2015 by Vitaly Puzrin
+> No copyright statement is published in the package. Upstream author: Vladimir Zapparov <dervus.grim@gmail.com>.
+> See [LICENSES/MIT.txt](LICENSES/MIT.txt) and <https://www.npmjs.com/package/js-yaml>.
+
+**katex** 0.18.10
+> Copyright (c) 2013-2020 Khan Academy and other contributors
 
 **katex** 0.19.1
+_Also contains Apache-2.0 — see [Additional licences](#additional-licences-inside-packages)._
 > Copyright (c) 2013-2020 Khan Academy and other contributors
+> Copyright (c) 2011-2015 The MathJax Consortium
+> Copyright (c) 2015-2018 Martin Hensel
 
 **khroma** 2.1.0
 > Copyright (c) 2019-present Fabio Spampinato, Andrew Maney
@@ -116,12 +183,16 @@ Full text: [LICENSES/MIT.txt](LICENSES/MIT.txt)
 **layout-base** 1.0.2
 > Copyright (c) 2019 iVis@Bilkent
 
+**layout-base** 2.0.1
+> Copyright (c) 2019 iVis@Bilkent
+
 **linkify-it** 6.1.0
 > Copyright (c) 2015 Vitaly Puzrin.
 
 **lodash-es** 4.18.1
 > Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
-> Copyright and related rights for sample code are waived via CC0. Sample
+> Based on Underscore.js, copyright Jeremy Ashkenas,
+> Copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
 
 **markdown-it** 15.0.3
 > Copyright (c) 2014 Vitaly Puzrin, Alex Kocharin.
@@ -151,16 +222,71 @@ Full text: [LICENSES/MIT.txt](LICENSES/MIT.txt)
 > Copyright (c) 2014-2015 Vitaly Puzrin, Alex Kocharin.
 
 **marked** 16.4.2
+_Also contains BSD-3-Clause — see [Additional licences](#additional-licences-inside-packages)._
 > Copyright (c) 2018+, MarkedJS (https://github.com/markedjs/)
 > Copyright (c) 2011-2018, Christopher Jeffrey (https://github.com/chjj/)
 > Copyright © 2004, John Gruber
+> Copyright (c) 2018-2025, MarkedJS. (MIT License)
+> Copyright (c) 2011-2018, Christopher Jeffrey. (MIT License)
 
 **mdurl** 2.1.0
 > Copyright (c) 2015 Vitaly Puzrin, Alex Kocharin.
 > Copyright Joyent, Inc. and other Node contributors. All rights reserved.
+> Copyright Joyent, Inc. and other Node contributors.
 
 **mermaid** 12.4.0
 > Copyright (c) 2014 - 2022 Knut Sveidqvist
+
+Notices shipped with this package (`THIRD_PARTY_NOTICES`), reproduced verbatim:
+
+```text
+Third-party notices for mermaid
+===============================
+
+Pele
+----
+
+The `layered` layout engine in src/rendering-util/layout-algorithms/layered/ and its edge path
+builder in src/rendering-util/rendering-elements/ are ported from mermaid-v13
+(packages/core/src/layout/ and packages/diagram-flowchart/src/render/edges.ts), which ported them
+from, or based them on, Pele (https://github.com/obsidianmd/pele). Each file's header says where
+it came from. Pele is used under the MIT License:
+
+  src/rendering-util/layout-algorithms/layered/compound.ts
+  src/rendering-util/layout-algorithms/layered/index.ts
+  src/rendering-util/layout-algorithms/layered/layered.ts
+  src/rendering-util/layout-algorithms/layered/types.ts
+  src/rendering-util/rendering-elements/routeGeometry.ts
+  src/rendering-util/rendering-elements/routePath.ts
+
+and, in the source repository only, the test files in layered/ (*.spec.ts, layered.fixtures.ts
+and validate.test-support.ts).
+
+The @mermaid-js/tiny package and the bundled builds include this code too; this notice ships
+with both packages.
+
+MIT License
+
+Copyright (c) 2026 kepano
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 **punycode.js** 2.3.1
 > Copyright Mathias Bynens <https://mathiasbynens.be/>
@@ -225,9 +351,9 @@ Full text: [LICENSES/ISC.txt](LICENSES/ISC.txt)
 > Copyright 2010-2026 Mike Bostock
 
 **d3-geo** 3.1.2
+_Also contains MIT — see [Additional licences](#additional-licences-inside-packages)._
 > Copyright 2010-2026 Mike Bostock
 > Copyright 2008-2012 Charles Karney
-> COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 
 **d3-hierarchy** 3.1.3
 > Copyright 2010-2026 Mike Bostock
@@ -251,6 +377,7 @@ Full text: [LICENSES/ISC.txt](LICENSES/ISC.txt)
 > Copyright 2010-2026 Mike Bostock
 
 **d3-scale-chromatic** 3.1.1
+_Also contains Apache-2.0 — see [Additional licences](#additional-licences-inside-packages)._
 > Copyright 2010-2026 Mike Bostock
 > Copyright 2002 Cynthia Brewer, Mark Harrower, and The Pennsylvania State University
 
@@ -275,54 +402,60 @@ Full text: [LICENSES/ISC.txt](LICENSES/ISC.txt)
 **d3-zoom** 3.0.1
 > Copyright 2010-2026 Mike Bostock
 
+**internmap** 1.0.1
+> Copyright 2021 Mike Bostock
+
 **markdown-it-task-lists** 2.1.1
 > Copyright (c) 2016, Revin Guillen
-> copyright notice and this permission notice appear in all copies.
 
 ### Apache-2.0
 
 Full text: [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)
 
 **@chevrotain/cst-dts-gen** 13.2.0
-> copyright notice that is included in or attached to the work
-> copyright license to reproduce, prepare Derivative Works of,
-> Copyright [yyyy] [name of copyright owner]
+> The package publishes no copyright line. See [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)
+> and <https://www.npmjs.com/package/@chevrotain/cst-dts-gen>.
 
 **@chevrotain/gast** 13.2.0
-> copyright notice that is included in or attached to the work
-> copyright license to reproduce, prepare Derivative Works of,
-> Copyright [yyyy] [name of copyright owner]
+> The package publishes no copyright line. See [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)
+> and <https://www.npmjs.com/package/@chevrotain/gast>.
 
 **@chevrotain/regexp-to-ast** 13.2.0
-> copyright notice that is included in or attached to the work
-> copyright license to reproduce, prepare Derivative Works of,
-> Copyright [yyyy] [name of copyright owner]
+> The package publishes no copyright line. See [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)
+> and <https://www.npmjs.com/package/@chevrotain/regexp-to-ast>.
 
 **@chevrotain/utils** 13.2.0
-> copyright notice that is included in or attached to the work
-> copyright license to reproduce, prepare Derivative Works of,
-> Copyright [yyyy] [name of copyright owner]
+> No copyright statement is published in the package. Upstream author: Shahar Soel.
+> See [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) and <https://www.npmjs.com/package/@chevrotain/utils>.
 
 **chevrotain** 13.2.0
-> copyright notice that is included in or attached to the work
-> copyright license to reproduce, prepare Derivative Works of,
-> Copyright [yyyy] [name of copyright owner]
+> No copyright statement is published in the package. Upstream author: Shahar Soel.
+> See [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) and <https://www.npmjs.com/package/chevrotain>.
 
 **dompurify** 3.5.0
-> copyright notice that is included in or attached to the work
-> copyright license to reproduce, prepare Derivative Works of,
-> Copyright [yyyy] [name of copyright owner]
+> @license DOMPurify 3.5.0 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.0/LICENSE
+> regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE
 
 ### BSD-3-Clause
 
 Full text: [LICENSES/BSD-3-Clause.txt](LICENSES/BSD-3-Clause.txt)
 
+**d3-array** 2.12.1
+> Copyright 2010-2020 Mike Bostock
+> ISC license, Copyright 2018 Vladimir Agafonkin.
+
 **d3-ease** 3.0.2
 > Copyright 2010-2026 Mike Bostock
 > Copyright 2001 Robert Penner
 
+**d3-path** 1.0.9
+> Copyright 2015-2016 Mike Bostock
+
 **d3-sankey** 0.12.3
 > Copyright 2015, Mike Bostock
+
+**d3-shape** 1.3.7
+> Copyright 2010-2015 Mike Bostock
 
 **highlight.js** 11.12.0
 > Copyright (c) 2006, Ivan Sagalaev.
@@ -339,7 +472,8 @@ Full text: [LICENSES/BSD-2-Clause.txt](LICENSES/BSD-2-Clause.txt)
 Full text: [LICENSES/EPL-2.0.txt](LICENSES/EPL-2.0.txt)
 
 **elkjs** 0.12.2
-> copyright rights in its Contribution, if any, to grant the copyright
+> Copyright (c) 2017 Kiel University and others.
+> Copyright (c) 2021 Kiel University and others.
 
 ### Unlicense
 
@@ -394,6 +528,28 @@ KaTeX_Typewriter-Regular.woff2
 No other font files are redistributed. The UI requests `Inter`, `Newsreader` and
 `JetBrains Mono` by name with system fallbacks; those files are not part of this
 distribution.
+
+## Bundled icons
+
+The toolbar and callout icons are inline SVG whose path data is taken
+verbatim from two open icon sets. Both require their notices to be retained:
+
+| Icon set | Licence | Used for |
+| --- | --- | --- |
+| [Feather Icons](https://github.com/feathericons/feather) | MIT — [LICENSES/MIT.txt](LICENSES/MIT.txt) | list, folder, code, download, search, printer, info, check-circle, file-text, message-square, check, help-circle, alert-triangle, x-circle, zap |
+| [Lucide](https://github.com/lucide-icons/lucide) | ISC — [LICENSES/ISC.txt](LICENSES/ISC.txt) | flame, quote, bug |
+
+**Feather Icons** (MIT)
+
+> Copyright (c) 2013-2023 Cole Bemis
+
+**Lucide** (ISC)
+
+> Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).
+> All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Feather Icons is the origin of both sets; Lucide is a fork of Feather, which is
+why its notice covers the Feather-era copyright as well.
 
 ## Full licence texts
 

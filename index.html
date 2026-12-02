@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="./dist/app.css">
 </head>
 <body>
+  <!-- Toolbar and callout icons: inline SVG path data from Feather Icons (MIT,
+       © 2013-2023 Cole Bemis) and Lucide (ISC). See THIRD-PARTY-NOTICES.md. -->
   <header class="topbar">
     <div class="topbar-left">
       <button id="outlineToggleBtn" class="icon-btn" type="button" title="Toggle outline (m)" aria-label="Toggle outline">
@@ -109,7 +111,7 @@
             <span class="pref-label">Licences</span>
             <div class="pref-legal-links">
               <a href="./dist/third-party-notices.html" target="_blank" rel="noopener">Third-party notices</a>
-              <a href="./LICENSES/Apache-2.0.txt" target="_blank" rel="noopener">Apache-2.0</a>
+              <a href="./dist/LICENSE.txt" target="_blank" rel="noopener">Apache-2.0</a>
             </div>
           </div>
         </div>
@@ -187,6 +189,22 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <input id="fileInput" type="file" accept=".md,.markdown,.mdown,.mkd,.mdx,.txt" hidden>
-  <script defer src="./dist/app.js"></script>
+  <div id="bootNote" class="boot-note" hidden>
+    <strong>Serve this page over HTTP.</strong>
+    Browsers refuse to load ES modules from <code>file://</code>, so the app cannot
+    start. Run <code>npm run serve</code> and open <code>http://localhost:4173</code>,
+    or use the hosted version.
+  </div>
+
+  <script>
+    // The bundle is ESM (needed to keep the EPL-2.0 ELK engine out of the
+    // Apache-2.0 chunk). file:// cannot load it; say so rather than showing nothing.
+    if (location.protocol === 'file:') {
+      document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById('bootNote').hidden = false;
+      });
+    }
+  </script>
+  <script type="module" src="./dist/app.js"></script>
 </body>
 </html>

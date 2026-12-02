@@ -5,12 +5,19 @@ import MarkdownIt from 'markdown-it';
 
 const watchMode = process.argv.includes('--watch');
 const root = import.meta.dirname;
+const dist = path.join(root, 'dist');
 
 const options = {
   entryPoints: ['src/app.js'],
   bundle: true,
   outdir: 'dist',
-  format: 'iife',
+  // ES modules with code splitting, not one IIFE. This is not a size tweak: it
+  // keeps the EPL-2.0 ELK layout engine (pulled in by Mermaid) in its own chunk
+  // instead of merging it into the Apache-2.0 application bundle. It also cuts
+  // the initial payload from ~6.2 MB to ~2.7 MB, since diagram types load on
+  // demand. See the "elkjs" section of THIRD-PARTY-NOTICES.md.
+  format: 'esm',
+  splitting: true,
   platform: 'browser',
   target: ['es2020'],
   minify: !watchMode,
@@ -27,34 +34,71 @@ const options = {
 /**
  * Licence artefacts that must travel with the bundle.
  *
- * The KaTeX fonts in dist/fonts are SIL OFL 1.1 (not MIT), and the OFL requires
- * the licence text to accompany the font files — so it is copied in beside them.
- * The third-party notices are rendered to standalone HTML because .md is served
- * as a download rather than a page, which would make the attributions unreadable.
+ * - The KaTeX fonts in dist/fonts are SIL OFL 1.1 (not MIT), and the OFL
+ *   requires the licence text to accompany the font files.
+ * - The project's own licence is copied in as .txt so it displays in a browser
+ *   rather than downloading: GitHub Pages serves an extensionless LICENSE as
+ *   application/octet-stream.
+ * - Third-party notices are rendered to standalone HTML because a served .md
+ *   file downloads instead of reading.
  */
 function emitLicenceArtefacts() {
   const oflSource = path.join(root, 'LICENSES/OFL-1.1.txt');
   const noticesSource = path.join(root, 'THIRD-PARTY-NOTICES.md');
+  const licenceSource = path.join(root, 'LICENSE');
 
-  for (const file of [oflSource, noticesSource]) {
+  for (const file of [oflSource, noticesSource, licenceSource]) {
     if (!fs.existsSync(file)) {
       throw new Error(`Missing ${path.relative(root, file)} — run: npm run notices`);
     }
   }
 
-  const fontsDir = path.join(root, 'dist/fonts');
-  fs.mkdirSync(fontsDir, { recursive: true });
-  fs.copyFileSync(oflSource, path.join(fontsDir, 'OFL.txt'));
+  fs.mkdirSync(path.join(dist, 'fonts'), { recursive: true });
+  fs.copyFileSync(oflSource, path.join(dist, 'fonts/OFL.txt'));
+  fs.copyFileSync(licenceSource, path.join(dist, 'LICENSE.txt'));
 
   const md = new MarkdownIt({ html: false, linkify: true });
   const rendered = md.render(fs.readFileSync(noticesSource, 'utf8'));
   // The markdown links are written relative to the repo root, but the page is
   // emitted into dist/ — repoint them one level up so they resolve when served.
-  const body = rendered.replace(/(href|src)="(?!https?:|#|\/|\.\.\/)([^"]+)"/g, '$1="../$2"');
-  fs.writeFileSync(path.join(root, 'dist/third-party-notices.html'), noticesPage(body));
+  const body = rendered
+    .replace(/(href|src)="(?!https?:|#|\/|\.\.\/)([^"]+)"/g, '$1="../$2"')
+    // ../LICENSE is served as application/octet-stream (no extension); the copy
+    // beside this page displays in the browser instead.
+    .replace(/href="\.\.\/LICENSE"/g, 'href="LICENSE.txt"');
+  fs.writeFileSync(path.join(dist, 'third-party-notices.html'), noticesPage(body));
 
   console.log('  dist/fonts/OFL.txt');
+  console.log('  dist/LICENSE.txt');
   console.log('  dist/third-party-notices.html');
+}
+
+/**
+ * Guard for the EPL-2.0 claim in THIRD-PARTY-NOTICES.md: ELK must stay in its
+ * own chunk. If a future dependency bump inlines it, the notices would be
+ * describing something untrue, so fail loudly instead.
+ */
+function assertElkSeparated() {
+  const files = fs.readdirSync(dist).filter((f) => f.endsWith('.js'));
+  const appChunk = files.find((f) => f === 'app.js');
+  const elkChunks = files.filter((f) => /^elk-/.test(f));
+
+  if (!elkChunks.length) {
+    throw new Error(
+      'ELK chunk missing: expected a dist/elk-*.js file. EPL-2.0 separation in THIRD-PARTY-NOTICES.md depends on it.',
+    );
+  }
+
+  const appSource = fs.readFileSync(path.join(dist, appChunk), 'utf8');
+  for (const marker of ['Kiel University', 'org.eclipse.elk', 'ELK SPOrE']) {
+    if (appSource.includes(marker)) {
+      throw new Error(
+        `ELK code (${marker}) leaked into ${appChunk}. That mixed EPL-2.0 with Apache-2.0 code in one file — see THIRD-PARTY-NOTICES.md.`,
+      );
+    }
+  }
+
+  return { appChunk, elkChunks };
 }
 
 function noticesPage(bodyHtml) {
@@ -117,6 +161,10 @@ if (watchMode) {
   await ctx.watch();
   console.log('Watching for changes...');
 } else {
+  // Chunk filenames are content-hashed, so a rebuild leaves stale chunks behind.
+  fs.rmSync(dist, { recursive: true, force: true });
   await esbuild.build(options);
   emitLicenceArtefacts();
+  const { elkChunks } = assertElkSeparated();
+  console.log(`  EPL-2.0 isolation verified: ${elkChunks.join(', ')} separate from app.js`);
 }

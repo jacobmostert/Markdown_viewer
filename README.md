@@ -22,14 +22,19 @@ never leaves the machine.
 
 ```sh
 npm install
-npm run build     # writes dist/app.js, dist/app.css and KaTeX fonts
+npm run build     # writes the ESM bundle + chunks, dist/app.css and KaTeX fonts
 ```
 
-Then open `index.html` in a browser, or serve it:
+Then serve it:
 
 ```sh
 npm run serve     # http://localhost:4173
 ```
+
+The bundle is ES modules, which browsers refuse to load over `file://` — opening
+`index.html` directly shows an explanation instead of the app. Use the dev
+server, or the hosted build at
+<https://jacobmostert.github.io/Markdown_viewer/>.
 
 For development, `npm run dev` rebuilds on change.
 
@@ -77,14 +82,14 @@ GitHub Actions**.
 
 This project is licensed under the [Apache License 2.0](LICENSE).
 
-It bundles 77 third-party packages plus 60 web font files. Their licences are
-permissive (MIT, ISC, Apache-2.0, BSD, EPL-2.0, Unlicense) — nothing copyleft
-beyond the file-level EPL obligation described below, and no non-commercial or
-research-only terms. All attributions required by those licences are reproduced
-in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), with full texts in
-[LICENSES/](LICENSES/).
+It bundles third-party packages, 60 web font files and two icon sets. Their
+licences are permissive (MIT, ISC, Apache-2.0, BSD, EPL-2.0, Unlicense) — nothing
+copyleft beyond the file-level EPL obligation described below, and no
+non-commercial or research-only terms. All attributions required by those
+licences are reproduced in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md),
+with full texts in [LICENSES/](LICENSES/).
 
-Two points worth knowing:
+Three points worth knowing:
 
 - **The KaTeX fonts are SIL OFL 1.1, not MIT.** KaTeX's own README only states the
   MIT licence, which covers the JavaScript. The font files carry their own
@@ -92,10 +97,15 @@ Two points worth knowing:
   to `dist/fonts/OFL.txt` at build time. `KaTeX` is a Reserved Font Name — the
   files are redistributed unmodified.
 - **`elkjs` is `EPL-2.0 OR GPL-3.0-or-later`; this project elects EPL-2.0.** The
-  ELK layout engine is pulled in by Mermaid and ships inside the bundle.
-  EPL-2.0 is weak, file-level copyleft: it applies to the EPL-covered component,
-  not to this application. The component is unmodified, and its source is
+  ELK layout engine is pulled in by Mermaid. EPL-2.0 is file-based copyleft, so
+  the build keeps ELK in **its own chunk** (`dist/elk-*.js`) instead of merging
+  it into the Apache-2.0 application bundle — Mermaid only fetches that chunk
+  when a diagram asks for the `elk` layout. `build.mjs` fails the build if ELK
+  leaks into `dist/app.js`. The component is unmodified, and its source is
   available upstream at <https://github.com/kieler/elkjs>.
+- **The icons are Feather Icons (MIT) and Lucide (ISC).** The toolbar and callout
+  icons are inline SVG whose path data is taken verbatim from those sets; both
+  are credited in the notices.
 
 The notices file is generated from the production build, so it lists what
 actually ships rather than everything in `node_modules`. Regenerate after a
