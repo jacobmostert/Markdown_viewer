@@ -36,6 +36,22 @@ The bundle is ES modules, which browsers refuse to load over `file://` — openi
 server, or the hosted build at
 <https://jacobmostert.github.io/Markdown_viewer/>.
 
+### Windows shortcut
+
+`scripts/launch.sh` starts the server if it is not already running and opens the
+default browser, falling back to the hosted build if it cannot. The desktop
+shortcut *Markdown Reader* invokes it through WSL:
+
+```
+C:\Windows\System32\wsl.exe -d Ubuntu -u jaco \
+  --exec bash /home/jaco/Projects/Markdown_viewer/scripts/launch.sh
+```
+
+Running it again with the server already up just opens another browser tab. The
+server listens on `127.0.0.1:4173` only, and WSL forwards `localhost` to Windows,
+so it is not reachable from other machines. `npm run serve` remains the
+foreground server for development.
+
 For development, `npm run dev` rebuilds on change.
 
 ```sh
