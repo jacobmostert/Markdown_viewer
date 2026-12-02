@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markdown Reader</title>
+  <link rel="stylesheet" href="./dist/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="outlineToggleBtn" class="icon-btn" type="button" title="Toggle outline (m)" aria-label="Toggle outline">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+          <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+        </svg>
+        <span class="btn-label">Outline</span>
+      </button>
+      <div class="doc-title-group">
+        <span id="docName" class="doc-name">Markdown Reader</span>
+        <span id="docMeta" class="doc-meta"></span>
+      </div>
+      <button id="watchBtn" class="watch-pill" type="button" hidden title="Auto-reload when local file changes">
+        <span class="watch-dot"></span>
+        <span>Watch</span>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <button id="openFileBtn" class="icon-btn" type="button" title="Open file (Ctrl/Cmd+O)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span class="btn-label">Open</span>
+      </button>
+
+      <button id="sourceToggleBtn" class="icon-btn" type="button" title="Toggle source editor (e)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+        </svg>
+        <span class="btn-label">Source</span>
+      </button>
+
+      <button id="saveFileBtn" class="icon-btn" type="button" title="Save / Download .md (Ctrl/Cmd+S, Shift for Save As)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span class="btn-label">Save</span>
+      </button>
+
+      <button id="findBtn" class="icon-btn" type="button" title="Find in document (/)" aria-label="Find in document">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+
+      <div class="popover-anchor">
+        <button id="prefsBtn" class="icon-btn" type="button" title="Reading preferences (t cycles theme)" aria-label="Reading preferences">
+          <span>Aa</span>
+        </button>
+
+        <div id="prefsPopover" class="prefs-popover" hidden>
+          <div class="pref-group">
+            <span class="pref-label">Theme</span>
+            <div class="segmented">
+              <button type="button" class="seg-btn" data-pref-theme="light">Paper</button>
+              <button type="button" class="seg-btn" data-pref-theme="sepia">Sepia</button>
+              <button type="button" class="seg-btn" data-pref-theme="dark">Ink</button>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <span class="pref-label">Typeface</span>
+            <div class="segmented">
+              <button type="button" class="seg-btn" data-pref-font="sans">Sans</button>
+              <button type="button" class="seg-btn" data-pref-font="serif">Serif</button>
+              <button type="button" class="seg-btn" data-pref-font="mono">Mono</button>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <div class="pref-label-row">
+              <span class="pref-label">Page Width</span>
+              <button id="widthFullBtn" type="button" class="pref-chip-btn" title="Toggle full page width">Full</button>
+            </div>
+            <div class="stepper">
+              <button id="widthDecBtn" type="button" class="stepper-btn" title="Decrease page width ([)" aria-label="Decrease page width">−</button>
+              <span id="pageWidthValue" class="stepper-val">760px</span>
+              <button id="widthIncBtn" type="button" class="stepper-btn" title="Increase page width (])" aria-label="Increase page width">+</button>
+            </div>
+            <input id="widthSlider" class="pref-slider" type="range" min="480" max="1600" step="20" value="760" aria-label="Page width slider">
+          </div>
+
+          <div class="pref-group">
+            <span class="pref-label">Font Size</span>
+            <div class="stepper">
+              <button id="fontDecBtn" type="button" class="stepper-btn" aria-label="Decrease font size">−</button>
+              <span id="fontSizeValue" class="stepper-val">17px</span>
+              <button id="fontIncBtn" type="button" class="stepper-btn" aria-label="Increase font size">+</button>
+            </div>
+          </div>
+
+          <label class="pref-toggle">
+            <span>Single-newline breaks</span>
+            <input id="hardBreaksToggle" type="checkbox">
+          </label>
+        </div>
+      </div>
+
+      <button id="printBtn" class="icon-btn" type="button" title="Print / Save PDF" aria-label="Print">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="findBar" class="find-bar" hidden>
+    <input id="findInput" class="find-input" type="search" placeholder="Find in document..." aria-label="Find in document">
+    <span id="findCount" class="find-count">0 / 0</span>
+    <button id="findPrevBtn" class="icon-btn" type="button" title="Previous match (Shift+Enter)" aria-label="Previous match">↑</button>
+    <button id="findNextBtn" class="icon-btn" type="button" title="Next match (Enter)" aria-label="Next match">↓</button>
+    <button id="findCloseBtn" class="icon-btn" type="button" title="Close (Esc)" aria-label="Close find bar">✕</button>
+  </div>
+
+  <div class="workspace">
+    <aside id="outlineSidebar" class="outline-sidebar" hidden aria-label="Document outline">
+      <h2 class="outline-heading">Outline</h2>
+      <ul id="outlineList" class="outline-list"></ul>
+    </aside>
+
+    <section id="sourcePane" class="source-pane" hidden aria-label="Markdown source editor">
+      <div class="source-pane-bar">
+        <span>Markdown Source</span>
+        <span>Live preview</span>
+      </div>
+      <textarea id="sourceTextarea" class="source-textarea" spellcheck="false" placeholder="Write or paste Markdown here..."></textarea>
+    </section>
+
+    <main class="reader-main">
+      <div class="reader-container">
+        <section id="welcomeCard" class="welcome-card">
+          <div class="welcome-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <h1 class="welcome-title">Minimalist Markdown Reader</h1>
+          <p class="welcome-subtitle">
+            Drop any <code>.md</code> file anywhere on this window, paste Markdown directly with <kbd>Ctrl/Cmd+V</kbd>, or explore the built-in dialect showcase.
+          </p>
+          <div class="welcome-actions">
+            <button id="welcomeOpenBtn" class="primary-btn" type="button">Open File</button>
+            <button id="welcomeSampleBtn" class="secondary-btn" type="button">Load Dialect Showcase</button>
+            <button id="welcomeSourceBtn" class="secondary-btn" type="button">Write / Paste</button>
+          </div>
+          <p class="welcome-dialects">
+            Supports CommonMark · GFM · LaTeX / KaTeX · Obsidian · Pandoc · Mermaid
+          </p>
+        </section>
+
+        <details id="frontmatterCard" class="frontmatter-card" hidden>
+          <summary class="frontmatter-summary">
+            <span>Document Metadata</span>
+            <div id="frontmatterTags" class="frontmatter-tags"></div>
+          </summary>
+          <table id="frontmatterTable" class="frontmatter-table"></table>
+        </details>
+
+        <article id="markdownBody" class="markdown-body" hidden></article>
+      </div>
+    </main>
+  </div>
+
+  <div id="dropOverlay" class="drop-overlay" hidden>
+    <div class="drop-overlay-box">Drop Markdown file to read</div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <input id="fileInput" type="file" accept=".md,.markdown,.mdown,.mkd,.mdx,.txt" hidden>
+  <script defer src="./dist/app.js"></script>
+</body>
+</html>
