@@ -12,9 +12,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jacobmostert/markdown_viewer.git"
+    "url": "git+https://github.com/jacobmostert/Markdown_viewer.git"
   },
-  "homepage": "https://jacobmostert.github.io/markdown_viewer/",
+  "homepage": "https://jacobmostert.github.io/Markdown_viewer/",
   "author": "Jacob Mostert",
   "license": "Apache-2.0",
   "keywords": [
