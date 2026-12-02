@@ -388,6 +388,34 @@ textarea {
   cursor: pointer;
 }
 
+/* Licence / attribution links in the reading-preferences popover */
+.pref-legal {
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.pref-legal-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pref-legal-links a {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  width: fit-content;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.pref-legal-links a:hover,
+.pref-legal-links a:focus-visible {
+  color: var(--text);
+  border-bottom-color: var(--text-muted);
+}
+
 /* ==========================================================================
    Find Bar
    ========================================================================== */

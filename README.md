@@ -62,6 +62,8 @@ src/parser/           markdown-it pipeline
 src/styles/reader.css reading surface and reader chrome
 src/sample.js         demo document shown on first load
 tests/                vitest suites
+scripts/gen-notices.mjs  generates THIRD-PARTY-NOTICES.md from the real bundle
+LICENSES/             full text of every third-party licence
 build.mjs             esbuild bundler
 ```
 
@@ -71,8 +73,37 @@ Pushing to `main` builds the bundle and publishes it to GitHub Pages via
 `.github/workflows/pages.yml`. Enable it once under **Settings → Pages → Source:
 GitHub Actions**.
 
-## License
+## Licence and third-party components
 
-Licensed under the [Apache License 2.0](LICENSE). You are free to use,
-modify and distribute this software, including commercially, provided you
-preserve the licence and attribution notices. Copyright 2026 Jacob Mostert.
+This project is licensed under the [Apache License 2.0](LICENSE).
+
+It bundles 77 third-party packages plus 60 web font files. Their licences are
+permissive (MIT, ISC, Apache-2.0, BSD, EPL-2.0, Unlicense) — nothing copyleft
+beyond the file-level EPL obligation described below, and no non-commercial or
+research-only terms. All attributions required by those licences are reproduced
+in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), with full texts in
+[LICENSES/](LICENSES/).
+
+Two points worth knowing:
+
+- **The KaTeX fonts are SIL OFL 1.1, not MIT.** KaTeX's own README only states the
+  MIT licence, which covers the JavaScript. The font files carry their own
+  notice. The OFL requires the licence to travel with the fonts, so it is copied
+  to `dist/fonts/OFL.txt` at build time. `KaTeX` is a Reserved Font Name — the
+  files are redistributed unmodified.
+- **`elkjs` is `EPL-2.0 OR GPL-3.0-or-later`; this project elects EPL-2.0.** The
+  ELK layout engine is pulled in by Mermaid and ships inside the bundle.
+  EPL-2.0 is weak, file-level copyleft: it applies to the EPL-covered component,
+  not to this application. The component is unmodified, and its source is
+  available upstream at <https://github.com/kieler/elkjs>.
+
+The notices file is generated from the production build, so it lists what
+actually ships rather than everything in `node_modules`. Regenerate after a
+dependency change — CI fails if it is stale:
+
+```sh
+npm run notices          # regenerate THIRD-PARTY-NOTICES.md
+npm run notices:check    # verify it is current
+```
+
+The app's own licence links live in the reading-preferences popover (`Aa`).

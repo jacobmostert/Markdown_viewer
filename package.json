@@ -8,7 +8,9 @@
     "build": "node build.mjs",
     "dev": "node build.mjs --watch",
     "serve": "python3 -m http.server 4173",
-    "test": "vitest run"
+    "test": "vitest run",
+    "notices": "node scripts/gen-notices.mjs",
+    "notices:check": "node scripts/gen-notices.mjs --check"
   },
   "repository": {
     "type": "git",
